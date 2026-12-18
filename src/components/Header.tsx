@@ -20,12 +20,16 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
+  const closeMenu = () => {
+    setIsOpen(false)
+    window.setTimeout(() => menuButtonRef.current?.focus(), 0)
+  }
+
   useEffect(() => {
     if (!isOpen) return
 
-    const previouslyFocused = document.activeElement
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false)
+      if (event.key === 'Escape') closeMenu()
     }
 
     document.addEventListener('keydown', handleEscape)
@@ -35,9 +39,6 @@ export default function Header() {
     return () => {
       document.removeEventListener('keydown', handleEscape)
       document.body.style.overflow = ''
-      if (previouslyFocused instanceof HTMLElement) {
-        previouslyFocused.focus()
-      }
     }
   }, [isOpen])
 
@@ -100,7 +101,7 @@ export default function Header() {
           type="button"
           className="fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-sm"
           aria-label="Close navigation"
-          onClick={() => setIsOpen(false)}
+          onClick={closeMenu}
         />
       )}
 
@@ -117,7 +118,7 @@ export default function Header() {
           <h2 className="text-xl font-bold">Navigation</h2>
           <button
             ref={closeButtonRef}
-            onClick={() => setIsOpen(false)}
+            onClick={closeMenu}
             className="p-2 hover:bg-gray-800 rounded-lg transition-colors"
             aria-label="Close menu"
           >
