@@ -1,11 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import {
-  Zap,
-  Server,
-  Route as RouteIcon,
+  ArrowRight,
+  Braces,
+  Boxes,
+  Github,
+  Layers3,
+  ServerCog,
   Shield,
-  Waves,
-  Sparkles,
+  Zap,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/')({ component: App })
@@ -13,106 +15,224 @@ export const Route = createFileRoute('/')({ component: App })
 function App() {
   const features = [
     {
-      icon: <Zap className="w-12 h-12 text-cyan-400" />,
-      title: 'Powerful Server Functions',
+      icon: <ServerCog className="h-5 w-5" />,
+      title: 'Server functions',
       description:
-        'Write server-side code that seamlessly integrates with your client components. Type-safe, secure, and simple.',
+        'Keep server logic close to your UI with type-safe calls that work across the full stack.',
+      accent: 'from-sky-500 to-cyan-400',
     },
     {
-      icon: <Server className="w-12 h-12 text-cyan-400" />,
-      title: 'Flexible Server Side Rendering',
+      icon: <Zap className="h-5 w-5" />,
+      title: 'Streaming by default',
       description:
-        'Full-document SSR, streaming, and progressive enhancement out of the box. Control exactly what renders where.',
+        'Ship fast, streamed experiences with flexible SSR and progressive rendering.',
+      accent: 'from-violet-500 to-fuchsia-400',
     },
     {
-      icon: <RouteIcon className="w-12 h-12 text-cyan-400" />,
-      title: 'API Routes',
+      icon: <Braces className="h-5 w-5" />,
+      title: 'End-to-end types',
       description:
-        'Build type-safe API endpoints alongside your application. No separate backend needed.',
+        'Move data and errors confidently from server to client with TypeScript throughout.',
+      accent: 'from-emerald-500 to-teal-400',
     },
     {
-      icon: <Shield className="w-12 h-12 text-cyan-400" />,
-      title: 'Strongly Typed Everything',
+      icon: <Shield className="h-5 w-5" />,
+      title: 'Secure foundations',
       description:
-        'End-to-end type safety from server to client. Catch errors before they reach production.',
-    },
-    {
-      icon: <Waves className="w-12 h-12 text-cyan-400" />,
-      title: 'Full Streaming Support',
-      description:
-        'Stream data from server to client progressively. Perfect for AI applications and real-time updates.',
-    },
-    {
-      icon: <Sparkles className="w-12 h-12 text-cyan-400" />,
-      title: 'Next Generation Ready',
-      description:
-        'Built from the ground up for modern web applications. Deploy anywhere JavaScript runs.',
+        'Build first-party APIs and server boundaries without exposing implementation details.',
+      accent: 'from-orange-500 to-amber-400',
     },
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
-      <section className="relative py-20 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10"></div>
-        <div className="relative max-w-5xl mx-auto">
-          <div className="flex items-center justify-center gap-6 mb-6">
-            <img
-              src="/tanstack-circle-logo.png"
-              alt="TanStack Logo"
-              className="w-24 h-24 md:w-32 md:h-32"
-            />
-            <h1 className="text-6xl md:text-7xl font-black text-white [letter-spacing:-0.08em]">
-              <span className="text-gray-300">TANSTACK</span>{' '}
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                START
-              </span>
+    <main className="overflow-hidden bg-[#f7f8fa] text-slate-950">
+      <section className="relative isolate px-6 pb-20 pt-16 sm:pt-20 lg:px-8 lg:pb-28">
+        <div className="absolute left-1/2 top-[-20rem] -z-10 h-[40rem] w-[64rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,_rgba(34,211,238,0.16),_transparent_68%)]" />
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-sm font-medium text-slate-600 shadow-sm backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.8)]" />
+              Full-stack React, built for today
+            </div>
+            <h1 className="text-balance text-5xl font-[750] tracking-[-0.055em] text-slate-950 sm:text-6xl lg:text-[5.25rem] lg:leading-[0.95]">
+              Build the app.
+              <br />
+              <span className="text-cyan-600">TanStack handles the rest.</span>
             </h1>
-          </div>
-          <p className="text-2xl md:text-3xl text-gray-300 mb-4 font-light">
-            The framework for next generation AI applications
-          </p>
-          <p className="text-lg text-gray-400 max-w-3xl mx-auto mb-8">
-            Full-stack framework powered by TanStack Router for React and Solid.
-            Build modern applications with server functions, streaming, and type
-            safety.
-          </p>
-          <div className="flex flex-col items-center gap-4">
-            <a
-              href="https://tanstack.com/start"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-lg transition-colors shadow-lg shadow-cyan-500/50"
-            >
-              Documentation
-            </a>
-            <p className="text-gray-400 text-sm mt-2">
-              Begin your TanStack Start journey by editing{' '}
-              <code className="px-2 py-1 bg-slate-700 rounded text-cyan-400">
-                /src/routes/index.tsx
-              </code>
+            <p className="mx-auto mt-7 max-w-2xl text-pretty text-lg leading-8 text-slate-600 sm:text-xl">
+              The modern full-stack framework for React and Solid. Add server
+              functions, streaming data, and route-level rendering without
+              stitching together a stack.
             </p>
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href="https://tanstack.com/start"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(15,23,42,0.16)] transition hover:-translate-y-0.5 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 sm:w-auto"
+              >
+                Start building
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href="https://github.com/TanStack/tanstack-start"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:text-slate-950 sm:w-auto"
+              >
+                <Github className="h-4 w-4" />
+                View on GitHub
+              </a>
+            </div>
+          </div>
+
+          <div className="relative mx-auto mt-14 max-w-5xl sm:mt-16">
+            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-cyan-200/25 blur-2xl" />
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-[0_30px_80px_rgba(15,23,42,0.16)]">
+              <div className="flex h-11 items-center gap-2 border-b border-white/10 px-4">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
+              </div>
+              <div className="grid gap-px bg-white/10 md:grid-cols-[13rem_1fr]">
+                <div className="hidden min-h-72 bg-slate-950/80 p-5 md:block">
+                  <div className="mb-6 h-5 w-24 rounded bg-white/10" />
+                  {[0, 1, 2, 3].map((item) => (
+                    <div
+                      key={item}
+                      className={`mb-3 h-7 rounded-lg ${
+                        item === 0 ? 'bg-cyan-400/20' : 'bg-white/[0.06]'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <div className="min-h-72 bg-slate-950 p-6 sm:p-8">
+                  <div className="mb-8 flex items-center justify-between">
+                    <div>
+                      <div className="mb-2 h-3 w-20 rounded bg-white/15" />
+                      <div className="h-7 w-44 rounded-lg bg-white/90" />
+                    </div>
+                    <div className="h-9 w-9 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500" />
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {[1, 2, 3].map((item) => (
+                      <div
+                        key={item}
+                        className="rounded-xl border border-white/10 bg-white/[0.04] p-4"
+                      >
+                        <div className="mb-5 h-8 w-8 rounded-lg bg-cyan-400/20" />
+                        <div className="mb-2 h-3 w-16 rounded bg-white/20" />
+                        <div className="h-6 w-20 rounded bg-white/80" />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 h-28 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                    <div className="h-full rounded-lg bg-[linear-gradient(135deg,rgba(34,211,238,0.12),rgba(99,102,241,0.04))]" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10"
-            >
-              <div className="mb-4">{feature.icon}</div>
-              <h3 className="text-xl font-semibold text-white mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                {feature.description}
+      <section className="border-y border-slate-200 bg-white px-6 py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-700">
+                One cohesive stack
               </p>
+              <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                Everything your application needs, in one place.
+              </h2>
             </div>
-          ))}
+            <Layers3 className="hidden h-10 w-10 text-slate-300 sm:block" />
+          </div>
+
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((feature) => (
+              <article
+                key={feature.title}
+                className="group bg-white p-6 transition hover:bg-slate-50 sm:p-7"
+              >
+                <div
+                  className={`mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${feature.accent} text-white shadow-sm`}
+                >
+                  {feature.icon}
+                </div>
+                <h3 className="text-lg font-semibold text-slate-950">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 leading-7 text-slate-600">
+                  {feature.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
-    </div>
+
+      <section className="px-6 py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.75fr]">
+          <div>
+            <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-200 bg-cyan-50 text-cyan-700">
+              <Boxes className="h-5 w-5" />
+            </div>
+            <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+              Explore the patterns, not just the pitch.
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">
+              This starter includes working examples for server functions, API
+              requests, and the different SSR modes you can choose from.
+            </p>
+          </div>
+          <div className="grid gap-3">
+            <Link
+              to="/demo/start/server-funcs"
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition hover:border-cyan-300 hover:shadow-md"
+            >
+              <span>
+                <span className="block font-semibold text-slate-950">
+                  Server functions
+                </span>
+                <span className="mt-1 block text-sm text-slate-500">
+                  Call server code directly
+                </span>
+              </span>
+              <ArrowRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-600" />
+            </Link>
+            <Link
+              to="/demo/start/api-request"
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition hover:border-cyan-300 hover:shadow-md"
+            >
+              <span>
+                <span className="block font-semibold text-slate-950">
+                  API request
+                </span>
+                <span className="mt-1 block text-sm text-slate-500">
+                  Build type-safe endpoints
+                </span>
+              </span>
+              <ArrowRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-600" />
+            </Link>
+            <Link
+              to="/demo/start/ssr"
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm transition hover:border-cyan-300 hover:shadow-md"
+            >
+              <span>
+                <span className="block font-semibold text-slate-950">
+                  Rendering modes
+                </span>
+                <span className="mt-1 block text-sm text-slate-500">
+                  Compare SSR, SPA, and data-only
+                </span>
+              </span>
+              <ArrowRight className="h-5 w-5 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-600" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
   )
 }
